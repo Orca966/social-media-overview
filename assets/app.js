@@ -30,7 +30,7 @@
   const lastFull = (() => { let mx = 0; for (let i = 0; i < N; i++) mx = Math.max(mx, D.date[i]); const y = Math.floor(mx / 10000), m = Math.floor(mx / 100) % 100, d = mx % 100; return (y - 2024) * 12 + (m - 1) - (d < 15 ? 1 : 0); })();
   const curY = 2025, maxMonCur = (() => { let m = 0; for (let i = 0; i < N; i++) if (YEAR[i] === curY) m = Math.max(m, MON[i]); return m; })();
 
-  const state = { year: 'all', plat: -1, page: 'exec' };
+  const state = { year: 'all', plat: -1, page: 'home' };
   const sel = (o = {}) => {
     const year = o.year ?? state.year, plat = o.plat ?? state.plat, out = [];
     for (let i = 0; i < N; i++) {
@@ -225,20 +225,25 @@
   }
 
   // ---------- dashboard wiring ----------
-  const PAGES = { exec: ['Executive Overview', 'Social media performance at a glance', renderExec],
+  const PAGES = { home: ['Home', '', () => {}],
+    exec: ['Executive Overview', 'Social media performance at a glance', renderExec],
     content: ['Content Insights', 'Which topics, formats, hashtags and hours drive engagement', renderContent],
     platform: ['Platform Performance', 'Volume, reach and efficiency across 6 platforms', renderPlatform] };
   PL.forEach((p, k) => $('#fPlat').insertAdjacentHTML('beforeend', `<option value="${k}">${p}</option>`));
   function render() {
     const P = PAGES[state.page]; $('#pageTitle').textContent = P[0]; $('#pageSub').textContent = P[1];
     document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.page === state.page));
+    document.querySelectorAll('.side-nav button').forEach(b => b.classList.toggle('on', b.dataset.page === state.page));
+    const land = state.page === 'home';
+    ['#dashHead', '#dashTabs', '#dashHint', '#dataNote'].forEach(q => $(q).hidden = land);
     document.querySelectorAll('.page').forEach(p => p.hidden = p.dataset.page !== state.page);
     P[2](); requestAnimationFrame(() => Object.values(charts).forEach(c => c.resize()));
   }
   function setPlat(k) { state.plat = k; $('#fPlat').value = String(k); render(); }
   $('#fYear').addEventListener('change', e => { state.year = e.target.value; render(); });
   $('#fPlat').addEventListener('change', e => setPlat(+e.target.value));
-  document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => { state.page = b.dataset.page; location.hash = 'dashboard/' + state.page; }));
+  document.querySelectorAll('.tabs button, .side-nav button').forEach(b => b.addEventListener('click', () => { state.page = b.dataset.page; location.hash = 'dashboard/' + state.page; }));
+  $('#resetF').addEventListener('click', () => { state.year = 'all'; $('#fYear').value = 'all'; setPlat(-1); });
   window.addEventListener('resize', () => Object.values(charts).forEach(c => c.resize()));
   $('#dataNote').textContent = `Data: ${N.toLocaleString('en-US')} posts published between 1 Jan 2024 and 1 May 2025. “vs LY” compares Jan–${MONTHS[lastFull - 12]} ${curY} with the same months of ${curY - 1}. Engagement rate = engagements ÷ impressions.`;
 
@@ -271,7 +276,7 @@
     const h = (location.hash || '#home').slice(1).split('/'), sec = ['home', 'dashboard', 'report'].includes(h[0]) ? h[0] : 'home';
     ['home', 'dashboard', 'report'].forEach(s => $('#sec-' + s).hidden = s !== sec);
     document.querySelectorAll('.mainnav a').forEach(a => a.classList.toggle('on', a.dataset.sec === sec));
-    if (sec === 'dashboard') { if (PAGES[h[1]]) state.page = h[1]; render(); }
+    if (sec === 'dashboard') { state.page = PAGES[h[1]] ? h[1] : 'home'; render(); }
     if (sec === 'report') initBook();
     window.scrollTo(0, 0);
   }
