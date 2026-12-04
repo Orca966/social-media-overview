@@ -47,7 +47,23 @@
 
 <!-- ================= DASHBOARD ================= -->
 <section id="sec-dashboard" class="sec" hidden>
-  <div class="dash-head">
+  <div class="dash-layout">
+  <aside class="side" aria-label="Dashboard pages">
+    <span class="side-logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M10 20V4M15 20v-7M20 20V8"/></svg></span>
+    <nav class="side-nav">
+      <button data-page="home" title="Home" aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg></button>
+      <button data-page="exec" title="Executive Overview" aria-label="Executive Overview"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></button>
+      <button data-page="platform" title="Platform Performance" aria-label="Platform Performance"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></button>
+      <button data-page="content" title="Content Insights" aria-label="Content Insights"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 010 6.8M18 14.8c2 .7 3.2 2.4 3.5 5.2"/></svg></button>
+      <a href="#report" title="Read the report" aria-label="Read the report"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></a>
+    </nav>
+    <div class="side-foot">
+      <button id="resetF" title="Reset filters" aria-label="Reset filters"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 01-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 010-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 014 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 010 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg></button>
+      <a href="#home" class="side-av" title="Back to project home" aria-label="Back to project home"><img src="assets/uj-logo.png" alt=""></a>
+    </div>
+  </aside>
+  <div class="dash-main">
+  <div class="dash-head" id="dashHead">
     <div>
       <h1 id="pageTitle">Executive Overview</h1>
       <p id="pageSub">Social media performance at a glance</p>
@@ -59,12 +75,47 @@
         <select id="fPlat" aria-label="Platform"><option value="-1">All platforms</option></select></label>
     </div>
   </div>
-  <div class="tabs" role="tablist">
+  <div class="tabs" role="tablist" id="dashTabs">
     <button role="tab" data-page="exec" aria-selected="true">Executive Overview</button>
-    <button role="tab" data-page="content" aria-selected="false">Content Insights</button>
     <button role="tab" data-page="platform" aria-selected="false">Platform Performance</button>
+    <button role="tab" data-page="content" aria-selected="false">Content Insights</button>
   </div>
-  <p class="hint">Tip: hover any chart for exact values, and click a platform in a chart to filter the whole page.</p>
+  <p class="hint" id="dashHint">Tip: hover any chart for exact values, and click a platform in a chart to filter the whole page.</p>
+
+<!-- Home (Power BI landing page) -->
+  <div class="page landing" data-page="home">
+    <div class="land-head">
+      <span class="pill">Social Media Analytics</span>
+      <h1>Social Media Overview</h1>
+      <p>Track performance. Measure engagement. Make smarter decisions.</p>
+      <i class="dots" aria-hidden="true"></i>
+    </div>
+    <div class="lcards">
+      <article class="lcard">
+        <div class="lc-top"><span class="lc-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M10 20V4M15 20v-7M20 20V8"/></svg></span><span class="lc-n">01</span></div>
+        <h2>Executive Overview</h2><i class="lc-line"></i>
+        <p>Get a high-level overview of social performance and key business metrics.</p>
+        <a class="lc-btn" href="#dashboard/exec">View Overview &rarr;</a>
+      </article>
+      <article class="lcard">
+        <div class="lc-top"><span class="lc-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/><path d="M16 8l4-4"/></svg></span><span class="lc-n">02</span></div>
+        <h2>Platform Performance</h2><i class="lc-line"></i>
+        <p>Compare social media platforms by reach, engagement, and performance.</p>
+        <a class="lc-btn" href="#dashboard/platform">View Performance &rarr;</a>
+      </article>
+      <article class="lcard">
+        <div class="lc-top"><span class="lc-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16h16"/><circle cx="9" cy="14" r="1"/><circle cx="12" cy="10" r="1"/><circle cx="16" cy="12" r="1"/><circle cx="18" cy="7" r="1"/><circle cx="8" cy="9" r="1"/></svg></span><span class="lc-n">03</span></div>
+        <h2>Content Insights</h2><i class="lc-line"></i>
+        <p>Analyze content types, audience engagement, and top-performing posts.</p>
+        <a class="lc-btn" href="#dashboard/content">View Insights &rarr;</a>
+      </article>
+    </div>
+    <div class="lvalues">
+      <div class="lv"><span class="lc-ic sm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v5a5 5 0 005 5 5 5 0 005-5V4"/><path d="M12 14v6M4 7l3-3 3 3M14 7l3-3 3 3"/></svg></span><div><b>Decision-Making</b><small>Today’s insights shape tomorrow’s decisions.</small></div></div>
+      <div class="lv"><span class="lc-ic sm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 00-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0012 3z"/></svg></span><div><b>Insight</b><small>Behind every number lies a story worth discovering.</small></div></div>
+      <div class="lv"><span class="lc-ic sm"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/><circle cx="12" cy="12" r="1.5"/></svg></span><div><b>Precision</b><small>Small details make a big difference.</small></div></div>
+    </div>
+  </div>
 
   <!-- Executive -->
   <div class="page" data-page="exec">
@@ -106,6 +157,8 @@
     </div>
   </div>
   <p class="note" id="dataNote"></p>
+  </div>
+  </div>
 </section>
 
 <!-- ================= REPORT ================= -->
